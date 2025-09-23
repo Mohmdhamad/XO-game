@@ -1,13 +1,29 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tasks/core/constants/colors.dart';
 import 'package:tasks/core/style/text_style.dart';
+import 'package:tasks/features/home/view/screen/players_screen.dart';
+import 'package:tasks/features/home/view/widgets/custom_button.dart';
+import 'package:tasks/features/home/view/widgets/xo_button.dart';
 
-class XoGameScreen extends StatelessWidget {
-  const XoGameScreen({super.key});
+class XoGameScreen extends StatefulWidget {
+   const XoGameScreen({super.key});
+
+  @override
+  State<XoGameScreen> createState() => _XoGameScreenState();
+}
+
+class _XoGameScreenState extends State<XoGameScreen> {
+  List<String>boardState = [
+    '','','',
+    '','','',
+    '','','',
+  ];
+  int player1Score = 0;
+  int player2Score = 0;
 
   @override
   Widget build(BuildContext context) {
+    XoPlayersName? args = ModalRoute.of(context)?.settings.arguments as XoPlayersName;
     return Scaffold(
       appBar: AppBar(
         title: Text('XO Game', style: TextStyles.title()),
@@ -20,35 +36,21 @@ class XoGameScreen extends StatelessWidget {
           children: [
             Expanded(
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  Container(
-                    margin: EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: AppColors.secondary,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text('Player 1 (X)', style: TextStyles.title(fontSize: 25)),
-                        Text('0', style: TextStyles.title(fontSize: 25)),
-                      ],
-                    ),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text('${args.player1} ( X )', style: TextStyles.title(fontSize: 25,color: AppColors.textDark)),
+                      Text('$player1Score', style: TextStyles.title(fontSize: 25)),
+                    ],
                   ),
-                  Container(
-                    margin: EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: AppColors.secondaryLight,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text('Player 2 (O)', style: TextStyles.title(fontSize: 25)),
-                        Text('0', style: TextStyles.title()),
-                      ],
-                    ),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text('${args.player2} ( O )', style: TextStyles.title(fontSize: 25)),
+                      Text('$player2Score', style: TextStyles.title(fontSize: 25)),
+                    ],
                   ),
                 ],
               ),
@@ -58,24 +60,22 @@ class XoGameScreen extends StatelessWidget {
                 spacing: 7.0,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: () {},
-                      child: Text('', style: TextStyles.button()),
-                    ),
+                  XoButton(
+                    xoClicked: xoClicked,
+                    text: boardState[0],
+                    index: 0,
                   ),
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: () {},
-                      child: Text('', style: TextStyles.button()),
-                    ),
+                  XoButton(
+                    xoClicked: xoClicked,
+                    text: boardState[1],
+                    index: 1,
                   ),
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: () {},
-                      child: Text('', style: TextStyles.button()),
-                    ),
+                  XoButton(
+                    xoClicked: xoClicked,
+                    text: boardState[2],
+                    index: 2,
                   ),
+
                 ],
               ),
             ),
@@ -84,24 +84,22 @@ class XoGameScreen extends StatelessWidget {
                 spacing: 7.0,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: () {},
-                      child: Text('', style: TextStyles.button()),
-                    ),
+                  XoButton(
+                    xoClicked: xoClicked,
+                    text: boardState[3],
+                    index: 3,
                   ),
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: () {},
-                      child: Text('', style: TextStyles.button()),
-                    ),
+                  XoButton(
+                    xoClicked: xoClicked,
+                    text: boardState[4],
+                    index: 4,
                   ),
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: () {},
-                      child: Text('', style: TextStyles.button()),
-                    ),
+                  XoButton(
+                    xoClicked: xoClicked,
+                    text: boardState[5],
+                    index: 5,
                   ),
+
                 ],
               ),
             ),
@@ -110,36 +108,81 @@ class XoGameScreen extends StatelessWidget {
                 spacing: 7.0,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: () {},
-                      child: Text('', style: TextStyles.button()),
-                    ),
+                  XoButton(
+                    xoClicked: xoClicked,
+                    text: boardState[6],
+                    index: 6,
                   ),
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: () {},
-                      child: Text('', style: TextStyles.button()),
-                    ),
+                  XoButton(
+                    xoClicked: xoClicked,
+                    text: boardState[7],
+                    index: 7,
                   ),
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: () {},
-                      child: Text('', style: TextStyles.button()),
-                    ),
+                  XoButton(
+                    xoClicked: xoClicked,
+                    text: boardState[8],
+                    index: 8,
                   ),
+
                 ],
               ),
             ),
+
           ],
         ),
       ),
     );
   }
-  void putX(String x){
-    print(x);
-  }
-  void putO(String o){
-    print(o);
-  }
+
+  int counter = 0 ;
+
+   void xoClicked (int index){
+     if(boardState[index].isNotEmpty){
+       return ;
+     }
+     if (counter % 2 == 0){
+       boardState[index] = 'X';
+     }else{
+       boardState[index] = 'O';
+     }
+     counter++;
+     if (checkWinner('X')){
+       player1Score += 5 ;
+       resetGame();
+     }else if (checkWinner('O')){
+       player2Score += 5 ;
+       resetGame();
+     }else if (counter == 9){
+       resetGame();
+     }
+     setState(() {
+     });
+   }
+   bool checkWinner(String symbol){
+     for (int i = 0 ; i < 9 ;i+=3){
+       if (boardState[i] == symbol && boardState[i+1] == symbol && boardState[i+2] == symbol){
+         return true;
+       }
+     }
+     for (int i = 0 ; i < 3 ;i++){
+       if (boardState[i] == symbol && boardState[i+3] == symbol && boardState[i+6] == symbol){
+         return true;
+       }
+     }
+     if (boardState[0] == symbol && boardState[4] == symbol && boardState[8] == symbol){
+       return true;
+     }
+     if (boardState[2] == symbol && boardState[4] == symbol && boardState[6] == symbol){
+       return true;
+     }
+     return false ;
+   }
+   void resetGame() {
+     boardState = [
+       '', '', '',
+       '', '', '',
+       '', '', '',
+     ];
+     counter = 0;
+   }
 }

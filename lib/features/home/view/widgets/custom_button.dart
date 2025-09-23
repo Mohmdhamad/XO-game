@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../../../core/style/text_style.dart';
 
 class CustomButton extends StatelessWidget {
@@ -14,10 +13,11 @@ class CustomButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed:(){
           function(text);
+          // context.read<AppBloc>().add(IncrementEvent());
         },
         child: Text(
             text,
-            style: TextStyles.button(fontSize: 20),
+            style: TextStyles.button(fontSize: 25),
         ),
       ),
     );

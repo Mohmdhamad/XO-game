@@ -34,7 +34,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                     style: TextStyles.title(),
                   ),
                   Text(
-                    '$lhs $operator $rhs = $lhs ',
+                    '$lhs $operator',
                     style: TextStyles.hash(),
                   ),
                 ],
@@ -83,7 +83,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                 children: [
                   CustomButton(text: '.', function: addDig,),
                   CustomButton(text: '0', function: addDig,),
-                  CustomButton(text: '=', function: addDig,),
+                  CustomButton(text: '=', function: onEqual,),
                   CustomButton(text: '-', function: doOperate,),
                 ],
               ),
@@ -107,13 +107,22 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     if(operator.isEmpty){
       lhs =result;
     }else{
-      rhs = result;
+       rhs = result;
       lhs = calc(lhs,rhs,operator);
     }
     operator = clickedOperator;
     result = '';
     setState(() {
 
+    });
+  }
+  void onEqual (String equal){
+     rhs = result;
+    result = calc(lhs, rhs, operator) ;
+    lhs = '';
+    operator = '';
+    setState(() {
+      
     });
   }
   String calc (String lhs ,String rhs , String operator){
